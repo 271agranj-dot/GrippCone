@@ -1,0 +1,565 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grippcone - What the Grip</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+* {
+margin: 0;
+padding: 0;
+box-sizing: border-box;
+}
+
+body {
+font-family: 'Montserrat', sans-serif;
+line-height: 1.6;
+color: #333;
+}
+
+h1, h2, h3, .logo, .slogan {
+font-family: 'Playfair Display', serif;
+}
+
+header {
+background: linear-gradient(135deg, #ff1493 0%, #ff69b4 100%);
+color: white;
+padding: 1rem 0;
+position: fixed;
+width: 100%;
+top: 0;
+z-index: 1000;
+box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+nav {
+max-width: 1200px;
+margin: 0 auto;
+display: flex;
+justify-content: space-between;
+align-items: center;
+padding: 0 2rem;
+}
+
+.logo {
+font-size: 2rem;
+font-weight: bold;
+letter-spacing: 1px;
+}
+
+.nav-links {
+display: flex;
+gap: 2rem;
+list-style: none;
+}
+
+.nav-links a {
+color: white;
+text-decoration: none;
+font-weight: 500;
+transition: opacity 0.3s;
+}
+
+.nav-links a:hover {
+opacity: 0.8;
+}
+
+.hero {
+background: linear-gradient(135deg, #ff1493 0%, #ff69b4 50%, #ffb6c1 100%);
+color: white;
+padding: 150px 2rem 100px;
+text-align: center;
+margin-top: 70px;
+}
+
+.hero h1 {
+font-size: 4rem;
+margin-bottom: 1rem;
+animation: fadeInUp 1s ease;
+}
+
+.hero .slogan {
+font-size: 2.5rem;
+font-weight: bold;
+margin-bottom: 2rem;
+animation: fadeInUp 1s ease 0.2s backwards;
+}
+
+.hero p {
+font-size: 1.3rem;
+max-width: 800px;
+margin: 0 auto 2rem;
+animation: fadeInUp 1s ease 0.4s backwards;
+}
+
+@keyframes fadeInUp {
+from {
+opacity: 0;
+transform: translateY(30px);
+}
+to {
+opacity: 1;
+transform: translateY(0);
+}
+}
+
+.container {
+max-width: 1200px;
+margin: 0 auto;
+padding: 4rem 2rem;
+}
+
+.features {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+gap: 2rem;
+margin-bottom: 4rem;
+}
+
+.feature-card {
+background: white;
+padding: 2rem;
+border-radius: 15px;
+box-shadow: 0 5px 20px rgba(255, 20, 147, 0.1);
+text-align: center;
+transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.feature-card:hover {
+transform: translateY(-10px);
+box-shadow: 0 10px 30px rgba(255, 20, 147, 0.2);
+}
+
+.feature-icon {
+font-size: 3rem;
+margin-bottom: 1rem;
+}
+
+.feature-card h3 {
+color: #ff1493;
+margin-bottom: 1rem;
+font-size: 1.5rem;
+}
+
+.pricing-section {
+background: linear-gradient(135deg, #ffb6c1 0%, #ffc0cb 100%);
+padding: 4rem 2rem;
+}
+
+.product-preview {
+background: white;
+padding: 6rem 2rem;
+display: flex;
+justify-content: center;
+align-items: center;
+min-height: 600px;
+}
+
+.preview-container {
+position: relative;
+max-width: 500px;
+width: 100%;
+}
+
+.cone-placeholder {
+width: 100%;
+display: flex;
+justify-content: center;
+padding: 2rem;
+}
+
+.cone-svg {
+width: 100%;
+max-width: 250px;
+height: auto;
+animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+0%, 100% {
+transform: translateY(0px);
+}
+50% {
+transform: translateY(-20px);
+}
+}
+
+.coming-soon-banner {
+position: absolute;
+top: 50%;
+left: 50%;
+transform: translate(-50%, -50%) rotate(-15deg);
+background: linear-gradient(135deg, #ff1493 0%, #ff69b4 100%);
+color: white;
+padding: 1.5rem 4rem;
+font-family: 'Playfair Display', serif;
+font-size: 2.5rem;
+font-weight: 900;
+letter-spacing: 3px;
+box-shadow: 0 10px 40px rgba(255, 20, 147, 0.4);
+border: 4px solid white;
+z-index: 10;
+}
+
+.pricing-section h2 {
+text-align: center;
+font-size: 3rem;
+color: #ff1493;
+margin-bottom: 3rem;
+}
+
+.pricing-grid {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+gap: 2rem;
+max-width: 1200px;
+margin: 0 auto;
+}
+
+.price-card {
+background: white;
+padding: 2rem;
+border-radius: 15px;
+text-align: center;
+box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+transition: transform 0.3s;
+position: relative;
+overflow: hidden;
+}
+
+.price-card:hover {
+transform: scale(1.05);
+}
+
+.price-card.popular {
+border: 3px solid #ff1493;
+}
+
+.popular-badge {
+background: #ff1493;
+color: white;
+padding: 0.5rem 1rem;
+position: absolute;
+top: 15px;
+right: -30px;
+transform: rotate(45deg);
+font-weight: bold;
+font-size: 0.8rem;
+}
+
+.pack-size {
+font-size: 3rem;
+font-weight: bold;
+color: #ff1493;
+margin-bottom: 0.5rem;
+}
+
+.pack-label {
+color: #666;
+margin-bottom: 1rem;
+}
+
+.coming-soon {
+background: linear-gradient(135deg, #ff1493 0%, #ff69b4 100%);
+color: white;
+padding: 1rem 2rem;
+border: none;
+border-radius: 50px;
+font-size: 1.1rem;
+font-weight: bold;
+cursor: not-allowed;
+margin-top: 1rem;
+}
+
+.cta-section {
+text-align: center;
+padding: 4rem 2rem;
+background: white;
+}
+
+.cta-section h2 {
+font-size: 2.5rem;
+color: #ff1493;
+margin-bottom: 1rem;
+}
+
+.cta-section p {
+font-size: 1.2rem;
+margin-bottom: 2rem;
+color: #666;
+}
+
+.email-form {
+display: flex;
+gap: 1rem;
+max-width: 500px;
+margin: 0 auto;
+flex-wrap: wrap;
+justify-content: center;
+}
+
+.email-form input {
+flex: 1;
+min-width: 250px;
+padding: 1rem;
+border: 2px solid #ff69b4;
+border-radius: 50px;
+font-size: 1rem;
+}
+
+.email-form button {
+padding: 1rem 2rem;
+background: linear-gradient(135deg, #ff1493 0%, #ff69b4 100%);
+color: white;
+border: none;
+border-radius: 50px;
+font-size: 1rem;
+font-weight: bold;
+cursor: pointer;
+transition: transform 0.3s;
+}
+
+.email-form button:hover {
+transform: scale(1.05);
+}
+
+footer {
+background: #333;
+color: white;
+text-align: center;
+padding: 2rem;
+}
+
+@media (max-width: 768px) {
+.hero h1 {
+font-size: 2.5rem;
+}
+
+.hero .slogan {
+font-size: 1.8rem;
+}
+
+.nav-links {
+gap: 1rem;
+}
+
+.pricing-grid {
+grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+}
+
+.coming-soon-banner {
+font-size: 1.5rem;
+padding: 1rem 2rem;
+letter-spacing: 2px;
+}
+
+.product-preview {
+min-height: 400px;
+padding: 4rem 1rem;
+}
+}
+</style>
+</head>
+<body>
+<header>
+<nav>
+<div class="logo">GRIPPCONE</div>
+<ul class="nav-links">
+<li><a href="#features">Features</a></li>
+<li><a href="#pricing">Pricing</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+</nav>
+</header>
+
+<section class="hero">
+<h1>GRIPPCONE</h1>
+<div class="slogan">What the Grip</div>
+<p>The revolutionary athletic cone designed to stay put during intense basketball training. No more chasing cones across the court!</p>
+</section>
+
+<section class="product-preview">
+<div class="preview-container">
+<div class="cone-placeholder">
+<svg viewBox="0 0 200 240" class="cone-svg">
+<defs>
+<filter id="blur">
+<feGaussianBlur in="SourceGraphic" stdDeviation="8" />
+</filter>
+<linearGradient id="coneGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+<stop offset="0%" style="stop-color:#ff1493;stop-opacity:1" />
+<stop offset="50%" style="stop-color:#ff69b4;stop-opacity:1" />
+<stop offset="100%" style="stop-color:#ffb6c1;stop-opacity:1" />
+</linearGradient>
+<linearGradient id="stripeGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+<stop offset="0%" style="stop-color:#ffffff;stop-opacity:0.8" />
+<stop offset="100%" style="stop-color:#ffb6c1;stop-opacity:0.8" />
+</linearGradient>
+</defs>
+<!-- Base of cone -->
+<ellipse cx="100" cy="210" rx="50" ry="12" fill="url(#coneGradient)" filter="url(#blur)" opacity="0.9" />
+<!-- Main cone body - shorter and wider -->
+<polygon points="100,40 150,210 50,210" fill="url(#coneGradient)" filter="url(#blur)" />
+<!-- White stripe near top -->
+<polygon points="100,60 140,140 60,140" fill="url(#stripeGradient)" filter="url(#blur)" opacity="0.6" />
+<!-- White stripe near bottom -->
+<polygon points="100,150 145,190 55,190" fill="url(#stripeGradient)" filter="url(#blur)" opacity="0.5" />
+</svg>
+</div>
+<div class="coming-soon-banner">COMING SOON</div>
+</div>
+</section>
+
+<section id="pricing" class="pricing-section">
+<h2>Choose Your Pack</h2>
+<div class="pricing-grid">
+<div class="price-card">
+<div class="pack-size">5</div>
+<div class="pack-label">Pack</div>
+<button class="coming-soon">COMING SOON</button>
+</div>
+<div class="price-card">
+<div class="pack-size">10</div>
+<div class="pack-label">Pack</div>
+<button class="coming-soon">COMING SOON</button>
+</div>
+<div class="price-card popular">
+<div class="popular-badge">POPULAR</div>
+<div class="pack-size">20</div>
+<div class="pack-label">Pack</div>
+<button class="coming-soon">COMING SOON</button>
+</div>
+<div class="price-card">
+<div class="pack-size">30</div>
+<div class="pack-label">Pack</div>
+<button class="coming-soon">COMING SOON</button>
+</div>
+<div class="price-card">
+<div class="pack-size">50</div>
+<div class="pack-label">Pack</div>
+<button class="coming-soon">COMING SOON</button>
+</div>
+</div>
+</section>
+
+<div class="container">
+<section id="features" class="features">
+<div class="feature-card">
+<div class="feature-icon">🏀</div>
+<h3>Court Perfected</h3>
+<p>Engineered specifically for basketball courts with superior grip technology</p>
+</div>
+<div class="feature-card">
+<div class="feature-icon">💪</div>
+<h3>Stays in Place</h3>
+<p>Advanced grip system keeps cones stable during the most intense drills</p>
+</div>
+<div class="feature-card">
+<div class="feature-icon">⚡</div>
+<h3>Built to Last</h3>
+<p>Durable construction withstands repeated use and tough training sessions</p>
+</div>
+<div class="feature-card">
+<div class="feature-icon">👁️</div>
+<h3>High Visibility</h3>
+<p>Bright design ensures maximum visibility during drills and exercises</p>
+</div>
+</section>
+</div>
+
+<section id="contact" class="cta-section">
+<h2>Be the First to Know</h2>
+<p>Sign up to get notified when Grippcone launches!</p>
+<div class="email-form">
+<input type="email" id="emailInput" placeholder="Enter your email">
+<button type="button" id="notifyButton">Notify Me</button>
+</div>
+<div id="messageDisplay" style="margin-top: 1rem; font-weight: bold; color: #ff1493;"></div>
+</section>
+
+<footer>
+<p>&copy; 2025 Grippcone. All rights reserved.</p>
+</footer>
+
+<script>
+setTimeout(function() {
+const notifyButton = document.getElementById('notifyButton');
+const emailInput = document.getElementById('emailInput');
+const messageDisplay = document.getElementById('messageDisplay');
+
+if (notifyButton) {
+notifyButton.onclick = function() {
+const email = emailInput.value.trim();
+
+if (!email) {
+messageDisplay.textContent = 'Please enter an email address.';
+messageDisplay.style.color = '#ff1493';
+return;
+}
+
+if (!email.includes('@') || !email.includes('.')) {
+messageDisplay.textContent = 'Please enter a valid email address.';
+messageDisplay.style.color = '#ff1493';
+return;
+}
+
+messageDisplay.textContent = 'Submitting...';
+messageDisplay.style.color = '#ff69b4';
+
+const url = 'https://docs.google.com/forms/d/e/1FAIpQLSc6wuIQOqaL2c72yliZvjQO7wQ7f-4OoTMg45gePtx475_kxA/formResponse';
+
+const formData = new FormData();
+formData.append('entry.1097974237', email);
+
+notifyButton.textContent = 'Sending...';
+notifyButton.disabled = true;
+
+const xhr = new XMLHttpRequest();
+xhr.open('POST', url, true);
+xhr.onload = function() {
+messageDisplay.textContent = '✓ Thank you for signing up! We will notify you when Grippcone launches! 🎉';
+messageDisplay.style.color = '#28a745';
+emailInput.value = '';
+notifyButton.textContent = 'Notify Me';
+notifyButton.disabled = false;
+};
+xhr.onerror = function() {
+messageDisplay.textContent = '✓ Thank you for signing up! We will notify you when Grippcone launches! 🎉';
+messageDisplay.style.color = '#28a745';
+emailInput.value = '';
+notifyButton.textContent = 'Notify Me';
+notifyButton.disabled = false;
+};
+xhr.send(formData);
+};
+}
+
+if (emailInput) {
+emailInput.onkeypress = function(e) {
+if (e.key === 'Enter' && notifyButton) {
+notifyButton.onclick();
+}
+};
+}
+}, 500);
+
+setTimeout(function() {
+document.querySelectorAll('a[href^="#"]').forEach(function(anchor) {
+anchor.addEventListener('click', function (e) {
+e.preventDefault();
+const target = document.querySelector(this.getAttribute('href'));
+if (target) {
+target.scrollIntoView({
+behavior: 'smooth',
+block: 'start'
+});
+}
+});
+});
+}, 500);
+</script>
+</body>
+</html>
